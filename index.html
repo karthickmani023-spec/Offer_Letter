@@ -1,210 +1,33 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Merry Christmas Surprise 🎄</title>
 
 <style>
+
+/* GENERAL */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* FIRST SURPRISE SCREEN */
-
-#giftIntro {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: radial-gradient(circle, #fffdf5, #f5e8d0);
-    color: #a50025;
-    text-align: center;
-    cursor: pointer;
-    transition: opacity 0.8s ease;
-}
-
-#giftIntro.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.intro-title {
-    font-family: Georgia, serif;
-    font-size: clamp(32px, 7vw, 55px);
-    color: #bd1237;
-    text-shadow: 2px 3px 3px #e6b5a5;
-    margin-bottom: 35px;
-    animation: titleBounce 2s infinite;
-}
-
-@keyframes titleBounce {
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
-/* GIFT BOX */
-
-.gift-wrapper {
-    position: relative;
-    width: 230px;
-    height: 210px;
-    margin-top: 35px;
-    cursor: pointer;
-    animation: giftBounce 2s infinite;
-}
-
-@keyframes giftBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-.gift-box {
-    position: absolute;
-    width: 190px;
-    height: 130px;
-    bottom: 0;
-    left: 20px;
-    background: linear-gradient(90deg, #c90032, #ed174c, #ba002b);
-    border-radius: 5px;
-    box-shadow: 0 15px 20px #0003;
-    overflow: hidden;
-}
-
-.gift-box::before {
-    content: "";
-    position: absolute;
-    width: 38px;
-    height: 100%;
-    background: #ffd52a;
-    left: 76px;
-}
-
-.gift-box::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 30px;
-    background: #ffcc27;
-    top: 45px;
-}
-
-.gift-lid {
-    position: absolute;
-    width: 220px;
-    height: 42px;
-    top: 38px;
-    left: 5px;
-    background: linear-gradient(90deg, #b9002e, #f21d4e, #b9002e);
-    border-radius: 5px;
-    z-index: 3;
-    box-shadow: 0 7px 10px #0003;
-    transition: transform 0.8s ease;
-}
-
-.gift-lid::before {
-    content: "";
-    position: absolute;
-    width: 38px;
-    height: 100%;
-    left: 91px;
-    background: #ffd52a;
-}
-
-.gift-bow {
-    position: absolute;
-    top: -8px;
-    left: 88px;
-    width: 55px;
-    height: 40px;
-    z-index: 5;
-}
-
-.gift-bow::before,
-.gift-bow::after {
-    content: "";
-    position: absolute;
-    width: 36px;
-    height: 28px;
-    background: #ffd52a;
-    border: 4px solid #f0b900;
-    border-radius: 50% 50% 0 50%;
-}
-
-.gift-bow::before {
-    transform: rotate(-35deg);
-    left: -19px;
-}
-
-.gift-bow::after {
-    transform: rotate(35deg) scaleX(-1);
-    right: -19px;
-}
-
-.bow-center {
-    position: absolute;
-    width: 19px;
-    height: 19px;
-    background: #ffea56;
-    border-radius: 50%;
-    left: 18px;
-    top: 10px;
-}
-
-.gift-wrapper.open .gift-lid {
-    transform: translateY(-100px) rotate(-15deg);
-}
-
-.gift-wrapper.open .gift-bow {
-    transform: translateY(-100px) rotate(-15deg);
-    transition: transform 0.8s ease;
-}
-
-.gift-wrapper.open {
-    animation: none;
-}
-
-.intro-text {
-    margin-top: 45px;
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    font-weight: bold;
-    color: #8d1730;
-    animation: blink 1.5s infinite;
-}
-
-@keyframes blink {
-    50% {
-        opacity: 0.45;
-    }
-}
-
-.intro-stars {
-    font-size: 25px;
-    margin-top: 25px;
-}
-
-/* ORIGINAL WEBSITE */
-
 body {
     min-height: 100vh;
     font-family: Georgia, serif;
     color: white;
+
     background:
     linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.65)),
     url("https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1920")
     center/cover fixed;
+
     overflow-x: hidden;
 }
 
@@ -229,40 +52,50 @@ body {
 
 .container {
     min-height: 100vh;
-    display: none;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
+    padding: 65px 20px 40px;
     gap: 35px;
-    padding: 35px;
 }
 
 /* LEFT SECTION */
 
 .left {
     text-align: center;
-    width: 48%;
-    max-width: 550px;
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
     animation: fallDown 1.5s ease;
 }
 
 @keyframes fallDown {
+
     0% {
         transform: translateY(-100vh);
         opacity: 0;
     }
+
     75% {
         transform: translateY(15px);
     }
+
     100% {
         transform: translateY(0);
         opacity: 1;
     }
+
 }
+
+/* SANTA */
 
 .santa {
     font-size: 75px;
     margin-bottom: 10px;
 }
+
+/* HEADING */
 
 h1 {
     font-size: clamp(32px, 5vw, 52px);
@@ -271,10 +104,12 @@ h1 {
     margin-bottom: 15px;
 }
 
+/* SUBTITLE */
+
 .subtitle {
     font-size: 19px;
     line-height: 1.7;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 /* GIFT */
@@ -282,7 +117,9 @@ h1 {
 .gift {
     font-size: 100px;
     cursor: pointer;
-    display: inline-block;
+    display: block;
+    width: fit-content;
+    margin: 30px auto 25px;
     animation: bounce 2s infinite;
     transition: 0.4s;
 }
@@ -292,25 +129,35 @@ h1 {
 }
 
 @keyframes bounce {
+
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-15px);
     }
+
 }
 
 /* BUTTON */
 
 button {
+    display: block;
+    margin: 0 auto;
     padding: 15px 30px;
+
     background: linear-gradient(45deg, #b71c1c, #ff5252);
+
     color: white;
     border: 2px solid #ffdf85;
     border-radius: 35px;
+
     font-size: 17px;
     font-weight: bold;
+
     cursor: pointer;
+
     box-shadow: 0 0 20px #ff4444;
     transition: 0.4s;
 }
@@ -320,42 +167,46 @@ button:hover {
     box-shadow: 0 0 35px gold;
 }
 
-.hint {
-    margin-top: 20px;
-    color: #ffe6a0;
-    font-size: 15px;
-}
-
 /* RIGHT SIDE LETTER */
 
 .right {
-    width: 48%;
-    max-width: 550px;
+    width: 100%;
+    max-width: 650px;
     display: none;
+    margin: 0 auto;
     animation: letterFall 1.2s ease forwards;
 }
 
 @keyframes letterFall {
+
     0% {
         opacity: 0;
         transform: translateY(-150px) rotate(-5deg);
     }
+
     70% {
         transform: translateY(10px) rotate(2deg);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0) rotate(0);
     }
+
 }
+
+/* LETTER DESIGN */
 
 .letter {
     padding: 35px;
     text-align: center;
+
     background: rgba(255,255,255,0.15);
     backdrop-filter: blur(15px);
+
     border: 2px solid rgba(255,255,255,0.5);
     border-radius: 25px;
+
     box-shadow: 0 0 35px rgba(255,215,0,0.3);
 }
 
@@ -387,109 +238,26 @@ button:hover {
     margin-top: 20px;
 }
 
-/* BALLOONS */
-
-.balloon {
-    position: fixed;
-    bottom: -160px;
-    width: 65px;
-    height: 85px;
-    border-radius: 50% 50% 45% 45%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: 23px;
-    font-weight: bold;
-    text-shadow: 1px 2px 3px #333;
-    z-index: 20;
-    pointer-events: none;
-    box-shadow: inset -8px -8px 12px #0003,
-                inset 5px 5px 12px #fff5;
-    animation: balloonUp 1.8s ease-out forwards;
-}
-
-.balloon::after {
-    content: "";
-    position: absolute;
-    bottom: -13px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 14px solid currentColor;
-}
-
-.balloon::before {
-    content: "";
-    position: absolute;
-    height: 35px;
-    width: 1px;
-    background: white;
-    top: 98px;
-}
-
-@keyframes balloonUp {
-    0% {
-        bottom: -160px;
-        transform: translateX(0) rotate(-5deg);
-    }
-    100% {
-        bottom: 80vh;
-        transform: translateX(15px) rotate(8deg);
-    }
-}
-
-/* BALLOON BURST */
-
-.burst {
-    position: fixed;
-    z-index: 30;
-    pointer-events: none;
-    font-size: 35px;
-    animation: pop 0.45s ease-out forwards;
-}
-
-@keyframes pop {
-    0% {
-        transform: scale(0.2);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(3);
-        opacity: 0;
-    }
-}
-
-/* CONFETTI */
-
-.confetti {
-    position: fixed;
-    z-index: 25;
-    pointer-events: none;
-    font-size: 24px;
-    animation: confettiFall 1.3s ease-out forwards;
-}
-
-@keyframes confettiFall {
-    to {
-        transform: translate(var(--x), 250px) rotate(720deg);
-        opacity: 0;
-    }
-}
-
 /* MOBILE RESPONSIVE */
 
 @media(max-width: 800px) {
+
     .container {
-        flex-direction: column;
-        padding: 30px 18px;
+        padding: 45px 18px 30px;
         gap: 25px;
     }
 
-    .left, .right {
-        width: 100%;
+    .santa {
+        font-size: 65px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .gift {
+        font-size: 90px;
+        margin: 25px auto 20px;
     }
 
     .letter {
@@ -504,71 +272,27 @@ button:hover {
         font-size: 15px;
     }
 
-    .balloon {
-        width: 38px;
-        height: 55px;
-        font-size: 15px;
-    }
-
-    .balloon::before {
-        top: 65px;
-    }
-
-    .gift-wrapper {
-        transform: scale(0.9);
-    }
-
-    .gift-wrapper.open {
-        transform: scale(0.9);
-    }
 }
 
 @media(prefers-reduced-motion: reduce) {
+
     .snow, .left, .gift {
         animation: none;
     }
+
 }
+
 </style>
+
 </head>
 
 <body>
 
-<!-- FIRST SCREEN: TOUCH THE GIFT -->
-
-<div id="giftIntro" onclick="startSurprise()">
-
-    <h1 class="intro-title">A SMALL LETTER💌!</h1>
-    <br>
-      <p>Entha Letter Ahh Um Tholaichita thae ga😅🕺✉️</p>
-
-    <div class="gift-wrapper" id="introGift">
-      
-
-        <div class="gift-bow">
-            <div class="bow-center"></div>
-        </div>
-
-        <div class="gift-lid"></div>
-
-        <div class="gift-box"></div>
-
-    </div>
-
-    <div class="intro-text">
-        🎁 TOUCH THE GIFT BOX TO OPEN YOUR LETTER!! 🎁
-    </div>
-
-    <div class="intro-stars">
-        🎅  🎂  🎄  🎂  🎅
-    </div>
-
-</div>
-
-<!-- ORIGINAL WEBSITE -->
+<!-- MAIN WEBSITE -->
 
 <div class="container" id="mainContainer">
 
-    <!-- LEFT SIDE -->
+    <!-- LEFT SECTION -->
 
     <div class="left">
 
@@ -582,29 +306,21 @@ button:hover {
             just for you!🎄🎂🎅✉️
         </p>
 
+        <!-- CENTRE GIFT -->
+
         <div class="gift" onclick="openGift()">
             🎁
         </div>
 
-        <p>
-            Neega Unga Letter Ahh Tholaichitae ga..
-            Serii Etha Yarutaum Tharathae Gaa Seriyaa..Neegalae
-            Vaichiko Ngaa Madam😅🕺
-        </p>
-
-        <br><br>
+        <!-- OPEN LETTER BUTTON -->
 
         <button onclick="openGift()">
-            ✨ Open Your Letter✨
+            ✨ Open Your Letter ✨
         </button>
-
-        <div class="hint">
-            🎄 A little Msg is waiting for you 🎄
-        </div>
 
     </div>
 
-    <!-- RIGHT SIDE LETTER -->
+    <!-- CHRISTMAS LETTER -->
 
     <div class="right" id="right">
 
@@ -629,7 +345,11 @@ button:hover {
             May your smile never fade ✨and your happiness never end.
             Stay happy, stay awesome and stay blessed.
 
-            <p><b style="text-align: center;">Merry Christmas! 🎄❤️</b></p>
+            <p>
+                <b style="text-align: center;">
+                    Merry Christmas! 🎄❤️
+                </b>
+            </p>
 
             <p>
                 May this Christmas bring you all the happiness you deserve.
@@ -639,9 +359,8 @@ button:hover {
             </p>
 
             <p>
-                Nee Sonna Mathirii Namma Romba Sekiram Ahh Close Aakito,Short Period Of Time Laa,
-                But Epdi Nu Therlaa..Entha Year neeum thaa Enaku spl Person Paa❤️..Neeum
-                Special Thaa Paaa Enaku❤️‍🩹🫂🫂 Nee Bayaputathaa,Un Nambikai ahh
+                Nee Sonna Mathirii Namma Romba Sekiram Ahh Close Aakito,Short Period Laa
+                ..Entha Year Neeum Special Thaa Paaa Enaku❤️‍🩹🫂 Nee Bayaputathaa,Un Nambikai ahh
                 laa Odaika Matae..Nee Edhachu Sonna Naa Kovaa Patuvae Nu Ninaikatha💕✨🫂
             </p>
 
@@ -685,47 +404,18 @@ for(let i = 0; i < 60; i++) {
     snow.innerHTML = "❄";
 
     snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (10 + Math.random() * 18) + "px";
-    snow.style.animationDuration = (4 + Math.random() * 7) + "s";
-    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    snow.style.fontSize =
+    (10 + Math.random() * 18) + "px";
+
+    snow.style.animationDuration =
+    (4 + Math.random() * 7) + "s";
+
+    snow.style.animationDelay =
+    Math.random() * 5 + "s";
 
     document.body.appendChild(snow);
-}
 
-/* FIRST GIFT BOX ANIMATION */
-
-let surpriseStarted = false;
-
-function startSurprise() {
-
-    if(surpriseStarted) return;
-
-    surpriseStarted = true;
-
-    let intro = document.getElementById("giftIntro");
-    let gift = document.getElementById("introGift");
-    let main = document.getElementById("mainContainer");
-
-    gift.classList.add("open");
-
-    document.querySelector(".intro-text").innerHTML =
-    "🎉 YOUR SURPRISE IS OPENING! 🎉";
-
-    setTimeout(() => {
-
-        intro.classList.add("hide");
-
-        main.style.display = "flex";
-
-        setTimeout(() => {
-
-            intro.style.display = "none";
-
-            openGift();
-
-        }, 800);
-
-    }, 900);
 }
 
 /* OPEN CHRISTMAS LETTER */
@@ -740,104 +430,26 @@ function openGift() {
 
     let letter = document.getElementById("right");
 
-    document.querySelector(".hint").innerHTML =
-    "❤️ Merry Christmas! ❤️";
-
     document.querySelector("button").innerHTML =
     "🎄 Letter Opened! 🎄";
 
-    document.querySelector(".gift").innerHTML = "🎉";
+    document.querySelector(".gift").innerHTML =
+    "🎉";
 
-    /* BALLOON MESSAGE */
+    /* SHOW LETTER */
 
-    let message = "MERRYCHRISTMAS";
+    letter.style.display = "block";
 
-    let colors = [
-        "#ff1744", "#2979ff", "#00c853",
-        "#ff9100", "#d500f9", "#f50057",
-        "#00b8d4", "#ffea00", "#e91e63",
-        "#651fff", "#ff5252", "#00e676",
-        "#ffab00", "#448aff"
-    ];
-
-    /* CREATE LETTER BALLOONS */
-
-    let mobile = window.innerWidth <= 800;
-    let balloonWidth = mobile ? 38 : 65;
-
-    for(let i = 0; i < message.length; i++) {
-
-        let balloon = document.createElement("div");
-
-        balloon.className = "balloon";
-        balloon.innerText = message[i];
-
-        balloon.style.background = colors[i % colors.length];
-        balloon.style.color = "white";
-
-        /* RESPONSIVE BALLOON POSITION */
-
-        balloon.style.left =
-        `calc(${(i + 1) * 100 / (message.length + 1)}% - ${balloonWidth / 2}px)`;
-
-        balloon.style.animationDuration = "1.8s";
-        balloon.style.animationDelay = (i * 0.04) + "s";
-
-        document.body.appendChild(balloon);
-
-        /* BALLOON BURST */
-
-        setTimeout(() => {
-
-            let rect = balloon.getBoundingClientRect();
-
-            let burst = document.createElement("div");
-
-            burst.className = "burst";
-            burst.innerHTML = "💥✨";
-
-            burst.style.left = rect.left + "px";
-            burst.style.top = rect.top + "px";
-
-            document.body.appendChild(burst);
-
-            balloon.remove();
-
-            setTimeout(() => burst.remove(), 500);
-
-            /* CONFETTI EXPLOSION */
-
-            for(let j = 0; j < 10; j++) {
-
-                let confetti = document.createElement("div");
-
-                confetti.className = "confetti";
-
-                confetti.innerHTML =
-                ["✨", "⭐", "🎊", "❄️"][Math.floor(Math.random() * 4)];
-
-                confetti.style.left = rect.left + "px";
-                confetti.style.top = rect.top + "px";
-
-                confetti.style.setProperty(
-                    "--x",
-                    (Math.random() * 300 - 150) + "px"
-                );
-
-                document.body.appendChild(confetti);
-
-                setTimeout(() => confetti.remove(), 1400);
-            }
-
-        }, 1850 + i * 40);
-
-    }
-
-    /* SHOW CHRISTMAS LETTER */
+    /* SCROLL TO LETTER */
 
     setTimeout(() => {
-        letter.style.display = "block";
-    }, 2800);
+
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 300);
 
 }
 

@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Merry Christmas Surprise 🎄</title>
+<title>Merry Christmas 🎅 🎄</title>
 
 <style>
 
@@ -53,10 +53,10 @@ body {
 .container {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
+    flex-direction: row;
+    justify-content: space-around;
     align-items: center;
-    padding: 65px 20px 40px;
+    padding: 65px 35px 40px;
     gap: 35px;
 }
 
@@ -64,9 +64,9 @@ body {
 
 .left {
     text-align: center;
-    width: 100%;
+    width: 48%;
     max-width: 650px;
-    margin: auto;
+    margin: 0;
     animation: fallDown 1.5s ease;
 }
 
@@ -85,7 +85,6 @@ body {
         transform: translateY(0);
         opacity: 1;
     }
-
 }
 
 /* SANTA */
@@ -137,7 +136,6 @@ h1 {
     50% {
         transform: translateY(-15px);
     }
-
 }
 
 /* BUTTON */
@@ -167,30 +165,53 @@ button:hover {
     box-shadow: 0 0 35px gold;
 }
 
+/* MUSIC BUTTON */
+
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+
+    padding: 12px 18px;
+    font-size: 14px;
+
+    background: rgba(120, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+}
+
 /* RIGHT SIDE LETTER */
 
 .right {
-    width: 100%;
+    width: 48%;
     max-width: 650px;
     display: none;
-    margin: 0 auto;
-    animation: letterFall 1.2s ease forwards;
+    margin: 0;
+    scroll-margin-top: 30px;
+}
+
+/* SLOW LETTER ANIMATION */
+
+.right.show {
+    display: block;
+    animation: letterFall 3s ease-in-out forwards;
 }
 
 @keyframes letterFall {
 
     0% {
         opacity: 0;
-        transform: translateY(-150px) rotate(-5deg);
+        transform: translateY(-200px) scale(0.8);
     }
 
-    70% {
-        transform: translateY(10px) rotate(2deg);
+    50% {
+        opacity: 0.5;
+        transform: translateY(20px) scale(0.95);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0) rotate(0);
+        transform: translateY(0) scale(1);
     }
 
 }
@@ -243,8 +264,17 @@ button:hover {
 @media(max-width: 800px) {
 
     .container {
-        padding: 45px 18px 30px;
+        flex-direction: column;
+        padding: 75px 18px 30px;
         gap: 25px;
+    }
+
+    .left {
+        width: 100%;
+    }
+
+    .right {
+        width: 100%;
     }
 
     .santa {
@@ -272,11 +302,26 @@ button:hover {
         font-size: 15px;
     }
 
+    .music-button {
+        top: 10px;
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
 }
+
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
 
-    .snow, .left, .gift {
+    .snow,
+    .left,
+    .gift {
+        animation: none;
+    }
+
+    .right.show {
         animation: none;
     }
 
@@ -287,6 +332,23 @@ button:hover {
 </head>
 
 <body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="christmasMusic" loop preload="auto">
+    <source src="./christmas-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BUTTON -->
+
+<button
+    class="music-button"
+    id="musicButton"
+    onclick="toggleMusic()">
+
+    🎵 Play Music
+
+</button>
 
 <!-- MAIN WEBSITE -->
 
@@ -306,7 +368,7 @@ button:hover {
             just for you!🎄🎂🎅✉️
         </p>
 
-        <!-- CENTRE GIFT -->
+        <!-- GIFT -->
 
         <div class="gift" onclick="openGift()">
             🎁
@@ -315,12 +377,12 @@ button:hover {
         <!-- OPEN LETTER BUTTON -->
 
         <button onclick="openGift()">
-            ✨ Open Your Letter ✨
+            ✨ Just Click ✨
         </button>
 
     </div>
 
-    <!-- CHRISTMAS LETTER -->
+    <!-- RIGHT SIDE CHRISTMAS LETTER -->
 
     <div class="right" id="right">
 
@@ -342,13 +404,14 @@ button:hover {
                 and countless moments worth remembering.
             </p>
 
-            May your smile never fade ✨and your happiness never end.
-            Stay happy, stay awesome and stay blessed.
+            <p>
+                May your smile never fade ✨
+                and your happiness never end.
+                Stay happy, stay awesome and stay blessed.
+            </p>
 
             <p>
-                <b style="text-align: center;">
-                    Merry Christmas! 🎄❤️
-                </b>
+                <b>Merry Christmas! 🎄❤️</b>
             </p>
 
             <p>
@@ -418,6 +481,48 @@ for(let i = 0; i < 60; i++) {
 
 }
 
+/* CHRISTMAS BACKGROUND MUSIC */
+
+const music = document.getElementById("christmasMusic");
+
+const musicButton = document.getElementById("musicButton");
+
+async function playMusic() {
+
+    try {
+
+        await music.play();
+
+        musicButton.innerHTML = "🔊 Pause Music";
+
+    }
+
+    catch(error) {
+
+        musicButton.innerHTML = "🎵 Play Music";
+
+        console.log("Music playback failed:", error);
+
+    }
+
+}
+
+function toggleMusic() {
+
+    if(music.paused) {
+
+        playMusic();
+
+    }
+
+    else {
+
+        music.pause();
+
+    }
+
+}
+
 /* OPEN CHRISTMAS LETTER */
 
 let opened = false;
@@ -428,17 +533,25 @@ function openGift() {
 
     opened = true;
 
-    let letter = document.getElementById("right");
+    const letter = document.getElementById("right");
 
-    document.querySelector("button").innerHTML =
-    "🎄 Letter Opened! 🎄";
+    const gift = document.querySelector(".gift");
 
-    document.querySelector(".gift").innerHTML =
-    "🎉";
+    const openButton = document.querySelector(".left button");
 
-    /* SHOW LETTER */
+    gift.innerHTML = "🎉";
 
-    letter.style.display = "block";
+    openButton.innerHTML = "🎄 Letter Opened! 🎄";
+
+    /* SHOW LETTER WITH SLOW ANIMATION */
+
+    letter.classList.add("show");
+
+    /* START MUSIC */
+
+    if(music.paused) {
+        playMusic();
+    }
 
     /* SCROLL TO LETTER */
 
@@ -452,6 +565,20 @@ function openGift() {
     }, 300);
 
 }
+
+/* UPDATE MUSIC BUTTON */
+
+music.addEventListener("pause", () => {
+
+    musicButton.innerHTML = "🎵 Play Music";
+
+});
+
+music.addEventListener("play", () => {
+
+    musicButton.innerHTML = "🔊 Pause Music";
+
+});
 
 </script>
 
